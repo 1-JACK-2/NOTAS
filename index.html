@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculo de Promedio de mama</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .grade-input {
+            margin-bottom: 10px;
+        }
+        .grades-list {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Grade Average Calculator</h1>
+    <form id="gradeForm">
+        <label for="name">Person's Name:</label><br>
+        <input type="text" id="name" required><br><br>
+        
+        <label for="grade">Add Grade (number):</label><br>
+        <input type="number" id="grade" min="0" max="100" step="0.01" class="grade-input">
+        <button type="button" id="addGrade">Add Grade</button><br><br>
+        
+        <div class="grades-list">
+            <h3>Grades:</h3>
+            <ul id="gradesList"></ul>
+        </div>
+        
+        <button type="button" id="calculate">Calculate Average</button>
+    </form>
+    
+    <div id="result"></div>
+
+    <script>
+        const addGradeBtn = document.getElementById('addGrade');
+        const calculateBtn = document.getElementById('calculate');
+        const gradesList = document.getElementById('gradesList');
+        const resultDiv = document.getElementById('result');
+        const nameInput = document.getElementById('name');
+        const gradeInput = document.getElementById('grade');
+        
+        let grades = [];
+        
+        addGradeBtn.addEventListener('click', () => {
+            const grade = parseFloat(gradeInput.value);
+            if (!isNaN(grade) && grade >= 0 && grade <= 100) {
+                grades.push(grade);
+                const li = document.createElement('li');
+                li.textContent = grade;
+                gradesList.appendChild(li);
+                gradeInput.value = '';
+            } else {
+                alert('Please enter a valid grade between 0 and 100.');
+            }
+        });
+        
+        calculateBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            if (!name) {
+                alert('Please enter a name.');
+                return;
+            }
+            if (grades.length === 0) {
+                alert('Please add at least one grade.');
+                return;
+            }
+            const sum = grades.reduce((acc, val) => acc + val, 0);
+            const average = (sum / grades.length).toFixed(2);
+            resultDiv.innerHTML = `<h3>Result:</h3><p>${name}'s average grade is ${average}.</p>`;
+        });
+    </script>
+</body>
+</html>
